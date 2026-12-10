@@ -2,14 +2,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brain Rush</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Rush</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #151515;
+    width: 90%;
+    max-width: 600px;
+    padding: 45px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+h1 {
+    font-size: 42px;
+    color: #a78bfa;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 35px;
+}
+
+.start-btn {
+    background: #7954d6;
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.start-btn:hover {
+    background: #9271ec;
+}
+
+</style>
 </head>
+
 <body>
 
+<div class="container">
+
     <h1>BRAIN RUSH</h1>
-    <p>Test your knowledge!</p>
+
+    <p class="subtitle">
+        Challenge your mind. Test your knowledge.
+    </p>
+
+    <button class="start-btn">
+        START GAME →
+    </button>
+
+</div>
 
 </body>
 </html>
