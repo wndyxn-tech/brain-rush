@@ -4,202 +4,804 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Rush</title>
+<meta name="theme-color" content="#090711">
+<title>Brain Rush 3.0</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+:root{
+ --bg:#090711;
+ --panel:#151222;
+ --panel2:#201a30;
+ --purple:#9565f5;
+ --light:#c6a8ff;
+ --green:#39d6a0;
+ --red:#ff647e;
+ --text:#f7f3ff;
+ --muted:#9990ae;
 }
-
-.container {
-    background: #151515;
-    width: 90%;
-    max-width: 600px;
-    padding: 40px 30px;
-    border-radius: 20px;
-    text-align: center;
-    border: 1px solid #333;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:var(--text);
+ background:radial-gradient(ellipse at top,#291747 0%,#090711 55%);
+ font-family:Inter,Arial,sans-serif;
+ padding:24px 15px;
 }
-
-h1 {
-    color: #a78bfa;
-    font-size: 40px;
-    letter-spacing: 4px;
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:850px;margin:auto}
+header{text-align:center;padding:20px 0 28px}
+.logo{
+ color:var(--light);font-size:12px;letter-spacing:5px;
+ font-weight:800
 }
-
-.subtitle { color: #999; }
-
-button {
-    background: #7954d6;
-    color: white;
-    border: none;
-    padding: 15px 25px;
-    border-radius: 10px;
-    font-size: 16px;
-    cursor: pointer;
-    margin: 8px;
+h1{font-size:clamp(38px,8vw,60px);margin:12px 0 5px;letter-spacing:2px}
+h1 span{color:var(--purple)}
+.tagline{color:var(--muted);font-size:14px}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:16px;flex-wrap:wrap
 }
-
-button:hover { background: #9271ec; }
-
-.answer {
-    display: block;
-    width: 100%;
-    background: #252525;
-    border: 1px solid #444;
+.brand{font-weight:800;color:var(--light)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{
+ background:transparent;color:var(--muted);
+ border:1px solid #39304c;border-radius:10px;
+ padding:9px 13px;font-size:13px
 }
-
-.answer:disabled {
-    cursor: default;
+.nav button.active{background:#382451;color:white;border-color:var(--purple)}
+.panel{
+ background:linear-gradient(145deg,#191426,#110e1c);
+ border:1px solid #39304c;border-radius:20px;
+ padding:clamp(18px,4vw,30px);
+ box-shadow:0 18px 55px #0005;
+ margin-bottom:16px
 }
-
-#quiz, #result { display: none; }
-
-#feedback {
-    min-height: 24px;
-    margin: 15px;
+h2{margin:0 0 10px;font-size:23px}
+h3{font-size:16px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.field{margin:17px 0}
+label{display:block;color:var(--light);font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+input,select{
+ width:100%;padding:13px 14px;border-radius:11px;
+ border:1px solid #413653;background:#211b30;color:white;
+ outline:none
+}
+input:focus,select:focus{border-color:var(--purple)}
+.btn{
+ border:1px solid #4b3b66;background:var(--panel2);
+ color:white;padding:12px 16px;border-radius:11px;
+ transition:.2s
+}
+.btn:hover{background:#443064;transform:translateY(-1px)}
+.primary{
+ width:100%;background:linear-gradient(100deg,#7040c5,#a06bf5);
+ border:0;font-weight:800;padding:15px;border-radius:12px;
+ color:white
+}
+.primary:hover{filter:brightness(1.12)}
+.secondary{background:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{
+ background:#211b30;border:1px solid #39304c;
+ padding:15px;border-radius:13px
+}
+.stat strong{display:block;font-size:25px;color:var(--light);margin-top:6px}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:1px}
+.hidden{display:none!important}
+.badge{
+ display:inline-block;padding:6px 11px;border-radius:30px;
+ background:#35234e;color:var(--light);font-size:11px;font-weight:800
+}
+.question-head{
+ display:flex;justify-content:space-between;gap:10px;
+ flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)
+}
+.timer-track{height:8px;background:#30283d;border-radius:20px;margin:18px 0;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:var(--purple);transition:width 1s linear}
+#question{font-size:clamp(20px,4vw,27px);line-height:1.45;margin:24px 0}
+.answers{display:grid;gap:10px}
+.answer{
+ text-align:left;width:100%;background:#211b30;
+ border:1px solid #413653;color:white;padding:15px;
+ border-radius:12px;line-height:1.4
+}
+.answer:hover:not(:disabled){border-color:var(--purple);background:#302443}
+.answer.correct{background:#124c3b;border-color:var(--green)}
+.answer.wrong{background:#582637;border-color:var(--red)}
+.answer:disabled{cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.actions button{flex:1}
+#feedback{min-height:25px;font-weight:bold;margin-top:17px}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.explanation{
+ color:#bcb1d0;background:#201b2b;padding:13px;
+ border-radius:11px;font-size:13px;line-height:1.6;margin-top:10px
+}
+.center{text-align:center}
+.big-number{font-size:54px;font-weight:900;color:var(--light);margin:15px 0}
+.progress-line{
+ height:6px;background:#30283d;border-radius:10px;overflow:hidden;margin:12px 0
+}
+.progress-line div{height:100%;background:var(--purple)}
+.list-item{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:13px 0;border-bottom:1px solid #332b40;
+ font-size:13px
+}
+.list-item:last-child{border:0}
+.achievement{
+ background:#211b30;border:1px solid #413653;
+ border-radius:12px;padding:13px;font-size:13px
+}
+.achievement.locked{opacity:.4;filter:grayscale(1)}
+.achievement strong{display:block;margin:5px 0}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:24px;color:#777085;font-size:11px}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr 1fr}
+ .nav{width:100%}
+ .nav button{flex:1}
+ .panel{padding:19px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<div class="container">
+<header>
+ <div class="logo">THE ULTIMATE KNOWLEDGE CHALLENGE</div>
+ <h1>BRAIN <span>RUSH</span></h1>
+ <div class="tagline">Think fast. Learn more. Be unstoppable.</div>
+</header>
 
-    <h1>BRAIN RUSH</h1>
+<div class="topbar">
+ <div class="brand">◈ BRAIN RUSH 3.0</div>
+ <nav class="nav">
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('leaderboard',this)">🏆 Ranking</button>
+  <button onclick="showPage('profile',this)">Profile</button>
+ </nav>
+</div>
 
-    <div id="home">
-        <p class="subtitle">
-            Challenge your mind. Test your knowledge.
-        </p>
-        <button onclick="startGame()">START GAME →</button>
-    </div>
+<!-- HOME -->
+<section id="home" class="page">
+ <div class="panel">
+  <span class="badge">WELCOME TO BRAIN RUSH</span>
+  <h2 style="margin-top:17px">Ready to test your brain?</h2>
+  <p class="muted">Explore random questions from science, history, geography, technology, mathematics, culture and more.</p>
 
-    <div id="quiz">
-        <p id="progress"></p>
-        <p id="score">Score: 0</p>
+  <div class="field">
+   <label>PLAYER 1 NAME</label>
+   <input id="name1" maxlength="18" placeholder="Enter your name">
+  </div>
 
-        <h2 id="question"></h2>
+  <div class="field hidden" id="secondNameField">
+   <label>PLAYER 2 NAME</label>
+   <input id="name2" maxlength="18" placeholder="Enter second player's name">
+  </div>
 
-        <div id="answers"></div>
+  <div class="field">
+   <label>GAME MODE</label>
+   <select id="mode" onchange="toggleSecondPlayer()">
+    <option value="single">Single Player</option>
+    <option value="multi">Multiplayer — 2 Players</option>
+   </select>
+  </div>
 
-        <p id="feedback"></p>
+  <div class="field">
+   <label>DIFFICULTY</label>
+   <select id="difficulty">
+    <option value="Mixed">Mixed — Random</option>
+    <option value="Easy">Easy</option>
+    <option value="Medium">Medium</option>
+    <option value="Hard">Hard</option>
+   </select>
+  </div>
 
-        <button id="next" onclick="nextQuestion()" style="display:none">
-            NEXT →
-        </button>
-    </div>
+  <button class="primary" onclick="startGame()">START GAME →</button>
+  <p class="small center" style="margin-top:14px">10 Questions · 15 Seconds · Unlimited Learning</p>
+ </div>
 
-    <div id="result">
-        <h2>QUIZ COMPLETED!</h2>
-        <h1 id="finalScore"></h1>
-        <button onclick="location.reload()">PLAY AGAIN</button>
-    </div>
+ <div class="grid">
+  <div class="stat"><span>YOUR BEST SCORE</span><strong id="homeBest">0</strong></div>
+  <div class="stat"><span>TOTAL GAMES</span><strong id="homeGames">0</strong></div>
+ </div>
+</section>
 
+<!-- QUIZ -->
+<section id="quiz" class="page hidden">
+ <div class="panel">
+  <div class="question-head">
+   <span id="activePlayer">PLAYER 1</span>
+   <span id="questionNumber">QUESTION 1 / 10</span>
+   <span id="liveScore">SCORE: 0</span>
+  </div>
+
+  <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+
+  <div class="question-head">
+   <span id="difficultyTag" class="badge">MIXED</span>
+   <span id="timerText">15 seconds</span>
+  </div>
+
+  <h2 id="question">Question</h2>
+  <div id="answers" class="answers"></div>
+
+  <div class="actions">
+   <button id="hintBtn" class="btn" onclick="useHint()">💡 Hint</button>
+   <button id="skipBtn" class="btn" onclick="skipQuestion()">Skip →</button>
+  </div>
+
+  <div id="feedback"></div>
+  <div id="explanation" class="explanation hidden"></div>
+  <button id="nextBtn" class="primary hidden" style="margin-top:17px" onclick="nextQuestion()">NEXT QUESTION →</button>
+ </div>
+
+ <div class="grid">
+  <div class="stat"><span>STREAK</span><strong id="streak">0 🔥</strong></div>
+  <div class="stat"><span>ACCURACY</span><strong id="accuracy">0%</strong></div>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="page hidden">
+ <div class="panel center">
+  <span class="badge">CHALLENGE COMPLETED</span>
+  <h2 style="margin-top:18px" id="resultTitle">YOUR RESULTS</h2>
+  <div class="big-number" id="finalScore">0 / 10</div>
+  <p id="resultMessage" class="muted"></p>
+
+  <div class="grid" style="text-align:left;margin:25px 0">
+   <div class="stat"><span>CORRECT ANSWERS</span><strong id="correctCount">0</strong></div>
+   <div class="stat"><span>WRONG ANSWERS</span><strong id="wrongCount">0</strong></div>
+   <div class="stat"><span>ACCURACY</span><strong id="finalAccuracy">0%</strong></div>
+   <div class="stat"><span>BEST STREAK</span><strong id="bestStreak">0</strong></div>
+  </div>
+
+  <div id="winnerBox" class="stat hidden" style="margin-bottom:20px"></div>
+  <button class="primary" onclick="reviewGame()">REVIEW ANSWERS</button>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="playAgain()">PLAY AGAIN ↻</button>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="showPage('home')">BACK HOME</button>
+ </div>
+</section>
+
+<!-- REVIEW -->
+<section id="review" class="page hidden">
+ <div class="panel">
+  <h2>Answer Review</h2>
+  <p class="muted">Learn from every question.</p>
+  <div id="reviewList"></div>
+  <button class="primary" onclick="showPage('home')">BACK HOME</button>
+ </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="page hidden">
+ <div class="panel">
+  <span class="badge">TOP PLAYERS</span>
+  <h2 style="margin-top:15px">🏆 Leaderboard</h2>
+  <p class="muted">Your best local game records.</p>
+  <div id="rankingList"></div>
+  <button class="btn" onclick="clearRanking()">Clear leaderboard</button>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page hidden">
+ <div class="panel">
+  <span class="badge">PLAYER PROFILE</span>
+  <h2 style="margin-top:15px">Your progress</h2>
+  <div class="grid">
+   <div class="stat"><span>TOTAL GAMES</span><strong id="profileGames">0</strong></div>
+   <div class="stat"><span>BEST SCORE</span><strong id="profileBest">0</strong></div>
+   <div class="stat"><span>TOTAL POINTS</span><strong id="totalPoints">0</strong></div>
+   <div class="stat"><span>AVERAGE ACCURACY</span><strong id="averageAccuracy">0%</strong></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>🏅 Achievements</h2>
+  <div id="achievementList" class="grid"></div>
+ </div>
+</section>
+
+<footer>BRAIN RUSH 3.0 · CHALLENGE YOUR MIND</footer>
 </div>
 
 <script>
+// =====================================
+// QUESTION DATABASE
+// =====================================
 
-const questions = [
-    {
-        question: "What is the capital of Mongolia?",
-        answers: ["Seoul", "Ulaanbaatar", "Tokyo", "Beijing"],
-        correct: 1
-    },
-    {
-        question: "How many planets are in the Solar System?",
-        answers: ["7", "8", "9", "10"],
-        correct: 1
-    },
-    {
-        question: "What is 12 × 5?",
-        answers: ["50", "55", "60", "65"],
-        correct: 2
-    }
+const questionsBank = [
+{q:"What is the capital of Mongolia?",a:["Seoul","Ulaanbaatar","Tokyo","Beijing"],c:1,d:"Easy",cat:"Geography",e:"Ulaanbaatar is the capital and largest city of Mongolia."},
+{q:"How many planets are in our Solar System?",a:["7","8","9","10"],c:1,d:"Easy",cat:"Science",e:"There are eight recognized planets in our Solar System."},
+{q:"What is 12 × 5?",a:["50","55","60","65"],c:2,d:"Easy",cat:"Math",e:"12 multiplied by 5 equals 60."},
+{q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],c:1,d:"Easy",cat:"Science",e:"Mars has a reddish appearance due to iron oxide."},
+{q:"What is the largest ocean on Earth?",a:["Atlantic","Indian","Pacific","Arctic"],c:2,d:"Easy",cat:"Geography",e:"The Pacific Ocean is the largest ocean on Earth."},
+{q:"Which animal is the largest mammal?",a:["Elephant","Blue whale","Giraffe","Shark"],c:1,d:"Easy",cat:"Nature",e:"The blue whale is the largest known mammal."},
+{q:"What is the chemical symbol for water?",a:["CO2","O2","H2O","NaCl"],c:2,d:"Easy",cat:"Science",e:"A water molecule contains two hydrogen atoms and one oxygen atom."},
+{q:"How many sides does a hexagon have?",a:["5","6","7","8"],c:1,d:"Easy",cat:"Math",e:"A hexagon is a six-sided polygon."},
+{q:"Which language is spoken in Brazil?",a:["Spanish","Portuguese","French","Italian"],c:1,d:"Easy",cat:"Culture",e:"Portuguese is the official language of Brazil."},
+{q:"Which is the closest star to Earth?",a:["Sirius","The Sun","Polaris","Vega"],c:1,d:"Easy",cat:"Science",e:"The Sun is our nearest star."},
+
+{q:"What does CPU stand for?",a:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing User"],c:0,d:"Medium",cat:"Technology",e:"CPU means Central Processing Unit."},
+{q:"Who wrote Romeo and Juliet?",a:["Charles Dickens","William Shakespeare","Jane Austen","Mark Twain"],c:1,d:"Medium",cat:"Literature",e:"William Shakespeare wrote this famous tragedy."},
+{q:"What is the chemical symbol for gold?",a:["Ag","Gd","Au","Go"],c:2,d:"Medium",cat:"Science",e:"Au comes from the Latin word aurum."},
+{q:"Where are the Pyramids of Giza?",a:["Greece","Egypt","Mexico","India"],c:1,d:"Medium",cat:"History",e:"The famous Pyramids of Giza are in Egypt."},
+{q:"What is the square root of 144?",a:["10","11","12","14"],c:2,d:"Medium",cat:"Math",e:"12 × 12 = 144."},
+{q:"Which language is mainly used to style web pages?",a:["HTML","CSS","Python","SQL"],c:1,d:"Medium",cat:"Technology",e:"CSS controls the visual style and layout of websites."},
+{q:"What is the smallest prime number?",a:["0","1","2","3"],c:2,d:"Medium",cat:"Math",e:"2 is the smallest prime number and the only even prime."},
+{q:"What gas do plants absorb during photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2,d:"Medium",cat:"Science",e:"Plants absorb carbon dioxide during photosynthesis."},
+{q:"In which year did the Titanic sink?",a:["1905","1912","1920","1935"],c:1,d:"Medium",cat:"History",e:"The Titanic sank in 1912."},
+{q:"Which instrument has 88 keys?",a:["Guitar","Piano","Violin","Flute"],c:1,d:"Medium",cat:"Music",e:"A standard modern piano has 88 keys."},
+
+{q:"What is the hardest natural substance?",a:["Iron","Diamond","Quartz","Granite"],c:1,d:"Hard",cat:"Science",e:"Diamond is the hardest naturally occurring mineral on the Mohs scale."},
+{q:"Which element has atomic number 1?",a:["Helium","Oxygen","Hydrogen","Carbon"],c:2,d:"Hard",cat:"Science",e:"Hydrogen has one proton, giving it atomic number 1."},
+{q:"What is the approximate speed of light in vacuum?",a:["300,000 km/s","30,000 km/s","150,000 km/s","3,000 km/s"],c:0,d:"Hard",cat:"Science",e:"Light travels at approximately 299,792 kilometers per second."},
+{q:"What is the largest internal organ in the human body?",a:["Heart","Liver","Lung","Kidney"],c:1,d:"Hard",cat:"Biology",e:"The liver is the largest internal organ."},
+{q:"What is pi rounded to two decimal places?",a:["3.12","3.14","3.16","3.18"],c:1,d:"Hard",cat:"Math",e:"Pi is approximately 3.14159."},
+{q:"Who developed the theory of general relativity?",a:["Isaac Newton","Albert Einstein","Galileo","Nikola Tesla"],c:1,d:"Hard",cat:"Science",e:"Albert Einstein published general relativity in 1915."},
+{q:"Which is the largest desert in the world?",a:["Sahara","Gobi","Antarctic Desert","Arabian Desert"],c:2,d:"Hard",cat:"Geography",e:"Antarctica is technically the world's largest desert."},
+{q:"Which data structure follows FIFO?",a:["Stack","Queue","Tree","Graph"],c:1,d:"Hard",cat:"Technology",e:"FIFO means First In, First Out. A queue follows this rule."},
+{q:"What is the powerhouse of the cell?",a:["Nucleus","Ribosome","Mitochondrion","Membrane"],c:2,d:"Hard",cat:"Biology",e:"Mitochondria produce most of the energy used by cells."},
+{q:"Which number is represented by Roman numeral XL?",a:["30","40","50","60"],c:1,d:"Hard",cat:"History",e:"XL means 50 minus 10, which equals 40."}
 ];
 
-let current = 0;
-let score = 0;
+// =====================================
+// GAME DATA
+// =====================================
 
-function startGame() {
-    document.getElementById("home").style.display = "none";
-    document.getElementById("quiz").style.display = "block";
-    showQuestion();
+const $ = id => document.getElementById(id);
+
+let gameQuestions=[];
+let current=0;
+let timeLeft=15;
+let timer=null;
+let locked=false;
+let mode="single";
+let players=[];
+let scores=[];
+let activePlayer=0;
+let streak=0;
+let bestStreak=0;
+let answersLog=[];
+let usedHint=false;
+let hintUsed=false;
+let gamesFinished=false;
+
+function loadData(){
+ try{
+  return JSON.parse(localStorage.getItem("brainRushData")) || {
+   games:0,points:0,best:0,correct:0,answered:0,
+   ranking:[],achievements:[]
+  };
+ }catch(e){
+  return {games:0,points:0,best:0,correct:0,answered:0,ranking:[],achievements:[]};
+ }
 }
 
-function showQuestion() {
-    const q = questions[current];
+let data=loadData();
 
-    document.getElementById("progress").textContent =
-        "Question " + (current + 1) + " / " + questions.length;
-
-    document.getElementById("score").textContent =
-        "Score: " + score;
-
-    document.getElementById("question").textContent = q.question;
-
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("next").style.display = "none";
-
-    const area = document.getElementById("answers");
-    area.innerHTML = "";
-
-    q.answers.forEach((answer, index) => {
-        const btn = document.createElement("button");
-
-        btn.textContent = answer;
-        btn.className = "answer";
-
-        btn.onclick = () => checkAnswer(index, btn);
-
-        area.appendChild(btn);
-    });
+function saveData(){
+ try{
+  localStorage.setItem("brainRushData",JSON.stringify(data));
+ }catch(e){
+  console.warn("Local storage unavailable");
+ }
 }
 
-function checkAnswer(index, selected) {
-    const q = questions[current];
-    const buttons = document.querySelectorAll(".answer");
-
-    buttons.forEach(btn => btn.disabled = true);
-
-    if (index === q.correct) {
-        score++;
-        selected.style.background = "#176b40";
-        document.getElementById("feedback").textContent = "✓ CORRECT!";
-    } else {
-        selected.style.background = "#922f38";
-        buttons[q.correct].style.background = "#176b40";
-        document.getElementById("feedback").textContent = "✗ WRONG ANSWER!";
-    }
-
-    document.getElementById("score").textContent = "Score: " + score;
-    document.getElementById("next").style.display = "inline-block";
+function shuffle(arr){
+ let result=[...arr];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
 }
 
-function nextQuestion() {
-    current++;
+// =====================================
+// NAVIGATION
+// =====================================
 
-    if (current < questions.length) {
-        showQuestion();
-    } else {
-        document.getElementById("quiz").style.display = "none";
-        document.getElementById("result").style.display = "block";
-        document.getElementById("finalScore").textContent =
-            score + " / " + questions.length;
-    }
+function showPage(page,button){
+ clearInterval(timer);
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $(page).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  const navButtons=document.querySelectorAll(".nav button");
+  if(page==="home")navButtons[0].classList.add("active");
+  if(page==="leaderboard")navButtons[1].classList.add("active");
+  if(page==="profile")navButtons[2].classList.add("active");
+ }
+ if(page==="home")updateHome();
+ if(page==="leaderboard")renderLeaderboard();
+ if(page==="profile")renderProfile();
 }
 
+function toggleSecondPlayer(){
+ $("secondNameField").classList.toggle("hidden",$("mode").value!=="multi");
+}
+
+// =====================================
+// START GAME
+// =====================================
+
+function startGame(){
+ const n1=$("name1").value.trim()||"Player 1";
+ const n2=$("name2").value.trim()||"Player 2";
+
+ mode=$("mode").value;
+ players=mode==="multi"?[n1,n2]:[n1];
+ scores=players.map(()=>0);
+
+ const difficulty=$("difficulty").value;
+ let pool=difficulty==="Mixed"
+  ?questionsBank
+  :questionsBank.filter(q=>q.d===difficulty);
+
+ gameQuestions=shuffle(pool).slice(0,10);
+
+ if(gameQuestions.length<10){
+  alert("Not enough questions in this difficulty.");
+  return;
+ }
+
+ current=0;
+ activePlayer=0;
+ streak=0;
+ bestStreak=0;
+ answersLog=[];
+ gamesFinished=false;
+ showPage("quiz");
+ showQuestion();
+}
+
+// =====================================
+// QUESTION
+// =====================================
+
+function showQuestion(){
+ locked=false;
+ timeLeft=15;
+ usedHint=false;
+ hintUsed=false;
+
+ const q=gameQuestions[current];
+
+ $("activePlayer").textContent=players[activePlayer].toUpperCase();
+ $("questionNumber").textContent=`QUESTION ${current+1} / 10`;
+ $("liveScore").textContent="SCORE: "+scores[activePlayer];
+ $("difficultyTag").textContent=q.d.toUpperCase()+" · "+q.cat.toUpperCase();
+ $("timerText").textContent="15 seconds";
+ $("question").textContent=q.q;
+ $("feedback").textContent="";
+ $("feedback").className="";
+ $("explanation").classList.add("hidden");
+ $("nextBtn").classList.add("hidden");
+ $("hintBtn").disabled=false;
+ $("skipBtn").disabled=false;
+ $("hintBtn").style.opacity="1";
+ $("timerFill").style.width="100%";
+
+ $("answers").innerHTML="";
+
+ const options=q.a.map((answer,index)=>({answer,correct:index===q.c}));
+ const shuffled=shuffle(options);
+ q.displayed=shuffled;
+
+ shuffled.forEach((item,index)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=String.fromCharCode(65+index)+". "+item.answer;
+  btn.onclick=()=>checkAnswer(index);
+  $("answers").appendChild(btn);
+ });
+
+ updateLiveStats();
+ startTimer();
+}
+
+function startTimer(){
+ clearInterval(timer);
+ timer=setInterval(()=>{
+  if(locked)return;
+  timeLeft--;
+  $("timerText").textContent=timeLeft+" seconds";
+  $("timerFill").style.width=(timeLeft/15*100)+"%";
+  if(timeLeft<=0){
+   checkAnswer(-1);
+  }
+ },1000);
+}
+
+// =====================================
+// ANSWERS
+// =====================================
+
+function checkAnswer(index){
+ if(locked)return;
+ locked=true;
+ clearInterval(timer);
+
+ const q=gameQuestions[current];
+ const correctIndex=q.displayed.findIndex(x=>x.correct);
+ const correct=index===correctIndex;
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correctIndex)btn.classList.add("correct");
+  if(i===index&&!correct)btn.classList.add("wrong");
+ });
+
+ let earned=0;
+
+ if(correct){
+  streak++;
+  bestStreak=Math.max(bestStreak,streak);
+  earned=10+(streak>=3?5:0)+(timeLeft>=10?2:0);
+  scores[activePlayer]+=earned;
+  $("feedback").textContent="✓ CORRECT! +"+earned+" POINTS";
+  $("feedback").className="good";
+ }else{
+  streak=0;
+  $("feedback").textContent=index===-1?"⌛ TIME'S UP!":"✗ INCORRECT!";
+  $("feedback").className="bad";
+ }
+
+ if(index===-1)streak=0;
+
+ answersLog.push({
+  question:q.q,
+  chosen:index===-1?"No answer":q.displayed[index].answer,
+  correct:q.displayed[correctIndex].answer,
+  explanation:q.e,
+  isCorrect:correct,
+  player:players[activePlayer]
+ });
+
+ $("explanation").textContent="💡 "+q.e;
+ $("explanation").classList.remove("hidden");
+ $("liveScore").textContent="SCORE: "+scores[activePlayer];
+ $("nextBtn").classList.remove("hidden");
+ $("nextBtn").textContent=current===9?"FINISH GAME →":"NEXT QUESTION →";
+ $("hintBtn").disabled=true;
+ $("skipBtn").disabled=true;
+ updateLiveStats();
+}
+
+function skipQuestion(){
+ checkAnswer(-1);
+}
+
+// =====================================
+// HINT
+// =====================================
+
+function useHint(){
+ if(locked||hintUsed)return;
+ hintUsed=true;
+ const q=gameQuestions[current];
+ const buttons=[...document.querySelectorAll(".answer")];
+ const wrong=buttons.filter((b,i)=>!q.displayed[i].correct&&!b.disabled);
+ shuffle(wrong).slice(0,2).forEach(b=>{
+  b.disabled=true;
+  b.style.opacity=".25";
+  b.textContent="—";
+ });
+ $("hintBtn").disabled=true;
+ $("hintBtn").textContent="HINT USED";
+}
+
+// =====================================
+// NEXT QUESTION
+// =====================================
+
+function nextQuestion(){
+ current++;
+ if(current>=gameQuestions.length){
+  finishGame();
+  return;
+ }
+ if(mode==="multi"){
+  activePlayer=(activePlayer+1)%2;
+ }
+ showQuestion();
+}
+
+function updateLiveStats(){
+ $("streak").textContent=streak+" 🔥";
+ const correct=answersLog.filter(a=>a.isCorrect).length;
+ const accuracy=answersLog.length?Math.round(correct/answersLog.length*100):0;
+ $("accuracy").textContent=accuracy+"%";
+}
+
+// =====================================
+// FINISH GAME
+// =====================================
+
+function finishGame(){
+ clearInterval(timer);
+ if(gamesFinished)return;
+ gamesFinished=true;
+
+ const totalCorrect=answersLog.filter(a=>a.isCorrect).length;
+ const accuracy=Math.round(totalCorrect/10*100);
+ const totalScore=scores.reduce((a,b)=>a+b,0);
+
+ data.games++;
+ data.points+=totalScore;
+ data.correct+=totalCorrect;
+ data.answered+=10;
+
+ if(mode==="single"){
+  data.best=Math.max(data.best,scores[0]);
+ }
+
+ const sortedScores=[...scores].sort((a,b)=>b-a);
+ const record={
+  name:players[0],
+  score:mode==="single"?scores[0]:Math.max(...scores),
+  mode:mode==="single"?"Single":"Multiplayer",
+  date:new Date().toLocaleDateString()
+ };
+
+ data.ranking.push(record);
+ data.ranking.sort((a,b)=>b.score-a.score);
+ data.ranking=data.ranking.slice(0,10);
+
+ checkAchievements(totalCorrect,accuracy,totalScore);
+ saveData();
+
+ $("resultTitle").textContent=mode==="multi"?"FINAL BATTLE":"YOUR RESULTS";
+ $("finalScore").textContent=mode==="multi"?scores[0]+" - "+scores[1]:scores[0]+" PTS";
+ $("correctCount").textContent=totalCorrect;
+ $("wrongCount").textContent=10-totalCorrect;
+ $("finalAccuracy").textContent=accuracy+"%";
+ $("bestStreak").textContent=bestStreak;
+ $("winnerBox").classList.toggle("hidden",mode!=="multi");
+
+ if(mode==="multi"){
+  let winner=scores[0]===scores[1]?"IT'S A TIE!":scores[0]>scores[1]?players[0]+" WINS!":players[1]+" WINS!";
+  $("winnerBox").textContent="🏆 "+winner;
+  $("resultMessage").textContent="Great match! Final scores are displayed above.";
+ }else{
+  $("resultMessage").textContent=accuracy>=90?"Outstanding! You're a Brain Rush legend!":accuracy>=70?"Amazing work! Keep it up!":accuracy>=50?"Good effort! Keep learning!":"Every attempt makes you smarter. Try again!";
+ }
+ showPage("results");
+}
+
+// =====================================
+// ACHIEVEMENTS
+// =====================================
+
+const achievementDefs=[
+ {id:"first",name:"First Step",icon:"🎯",description:"Complete your first game.",test:()=>data.games>=1},
+ {id:"perfect",name:"Perfect Mind",icon:"🧠",description:"Get 10 correct answers in one game.",test:(c)=>c===10},
+ {id:"streak",name:"On Fire",icon:"🔥",description:"Get 5 correct answers in a row.",test:()=>bestStreak>=5},
+ {id:"games",name:"Dedicated",icon:"🏅",description:"Complete 10 games.",test:()=>data.games>=10},
+ {id:"points",name:"High Scorer",icon:"⭐",description:"Earn 500 total points.",test:()=>data.points>=500},
+ {id:"accuracy",name:"Sharp Mind",icon:"💎",description:"Reach 90% accuracy in one game.",test:(c,a)=>a>=90}
+];
+
+function checkAchievements(correct,accuracy){
+ if(!Array.isArray(data.achievements))data.achievements=[];
+ achievementDefs.forEach(a=>{
+  if(a.test(correct,accuracy)&&!data.achievements.includes(a.id)){
+   data.achievements.push(a.id);
+  }
+ });
+}
+
+// =====================================
+// REVIEW
+// =====================================
+
+function reviewGame(){
+ clearInterval(timer);
+ $("reviewList").innerHTML="";
+ answersLog.forEach((a,i)=>{
+  const div=document.createElement("div");
+  div.className="list-item";
+  div.style.display="block";
+  div.innerHTML=`
+   <strong>${i+1}. ${escapeHTML(a.question)}</strong>
+   <p class="${a.isCorrect?"good":"bad"}">${a.isCorrect?"✓ Correct":"✗ Incorrect"}</p>
+   <p class="small">Your answer: ${escapeHTML(a.chosen)}</p>
+   <p class="small">Correct answer: ${escapeHTML(a.correct)}</p>
+   <p class="muted">${escapeHTML(a.explanation)}</p>
+  `;
+  $("reviewList").appendChild(div);
+ });
+ showPage("review");
+}
+
+function escapeHTML(text){
+ return String(text).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+// =====================================
+// LEADERBOARD
+// =====================================
+
+function renderLeaderboard(){
+ $("rankingList").innerHTML="";
+ if(!data.ranking.length){
+  $("rankingList").innerHTML='<p class="muted">No games recorded yet. Play your first game!</p>';
+  return;
+ }
+ data.ranking.forEach((r,i)=>{
+  const div=document.createElement("div");
+  div.className="list-item";
+  const left=document.createElement("span");
+  const right=document.createElement("strong");
+  left.textContent=(["🥇","🥈","🥉"][i]||"#"+(i+1))+" "+r.name+" · "+r.mode;
+  right.textContent=r.score+" pts";
+  div.append(left,right);
+  $("rankingList").appendChild(div);
+ });
+}
+
+function clearRanking(){
+ if(!confirm("Clear all leaderboard records?"))return;
+ data.ranking=[];
+ saveData();
+ renderLeaderboard();
+}
+
+// =====================================
+// PROFILE
+// =====================================
+
+function renderProfile(){
+ $("profileGames").textContent=data.games;
+ $("profileBest").textContent=data.best;
+ $("totalPoints").textContent=data.points;
+ $("averageAccuracy").textContent=data.answered
+  ?Math.round(data.correct/data.answered*100)+"%":"0%";
+
+ $("achievementList").innerHTML="";
+ achievementDefs.forEach(a=>{
+  const unlocked=data.achievements.includes(a.id);
+  const div=document.createElement("div");
+  div.className="achievement "+(unlocked?"":"locked");
+  const icon=document.createElement("div");
+  icon.style.fontSize="25px";
+  icon.textContent=unlocked?a.icon:"🔒";
+  const title=document.createElement("strong");
+  title.textContent=a.name;
+  const description=document.createElement("span");
+  description.className="small";
+  description.textContent=a.description;
+  div.append(icon,title,description);
+  $("achievementList").appendChild(div);
+ });
+}
+
+// =====================================
+// HOME
+// =====================================
+
+function updateHome(){
+ $("homeBest").textContent=data.best;
+ $("homeGames").textContent=data.games;
+}
+
+function playAgain(){
+ showPage("home");
+}
+
+toggleSecondPlayer();
+updateHome();
 </script>
-
 </body>
 </html>
+
 
