@@ -1,96 +1,94 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
-<title>Brain Rush 3.0</title>
+<title>Brain Rush | Мэдлэгийн сорил</title>
 
 <style>
 :root{
- --bg:#090711;
- --panel:#151222;
- --panel2:#201a30;
- --purple:#9565f5;
- --light:#c6a8ff;
- --green:#39d6a0;
- --red:#ff647e;
- --text:#f7f3ff;
- --muted:#9990ae;
+  --bg:#090711;
+  --panel:#171322;
+  --panel2:#211a30;
+  --purple:#9565f5;
+  --light:#c6a8ff;
+  --green:#39d6a0;
+  --red:#ff647e;
+  --text:#f7f3ff;
+  --muted:#a39ab5;
 }
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;color:var(--text);
- background:radial-gradient(ellipse at top,#291747 0%,#090711 55%);
- font-family:Inter,Arial,sans-serif;
- padding:24px 15px;
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:radial-gradient(ellipse at top,#291747 0%,#090711 60%);
+  font-family:Arial,sans-serif;
+  padding:22px 15px;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:850px;margin:auto}
 header{text-align:center;padding:20px 0 28px}
-.logo{
- color:var(--light);font-size:12px;letter-spacing:5px;
- font-weight:800
-}
-h1{font-size:clamp(38px,8vw,60px);margin:12px 0 5px;letter-spacing:2px}
+.logo{color:var(--light);font-size:12px;letter-spacing:5px;font-weight:bold}
+h1{font-size:clamp(38px,8vw,60px);margin:12px 0}
 h1 span{color:var(--purple)}
 .tagline{color:var(--muted);font-size:14px}
 .topbar{
  display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin-bottom:16px;flex-wrap:wrap
+ gap:12px;flex-wrap:wrap;margin-bottom:18px
 }
-.brand{font-weight:800;color:var(--light)}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
+.brand{color:var(--light);font-weight:bold}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
 .nav button{
  background:transparent;color:var(--muted);
  border:1px solid #39304c;border-radius:10px;
- padding:9px 13px;font-size:13px
+ padding:9px 12px;font-size:12px
 }
 .nav button.active{background:#382451;color:white;border-color:var(--purple)}
 .panel{
  background:linear-gradient(145deg,#191426,#110e1c);
  border:1px solid #39304c;border-radius:20px;
  padding:clamp(18px,4vw,30px);
- box-shadow:0 18px 55px #0005;
- margin-bottom:16px
+ box-shadow:0 18px 55px #0005;margin-bottom:16px
 }
-h2{margin:0 0 10px;font-size:23px}
-h3{font-size:16px;margin:0 0 12px}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.field{margin:17px 0}
-label{display:block;color:var(--light);font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+h2{margin:0 0 12px;font-size:23px}
+h3{font-size:16px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.field{margin:18px 0}
+label{
+ display:block;color:var(--light);font-size:12px;
+ font-weight:bold;margin-bottom:9px
+}
 input,select{
  width:100%;padding:13px 14px;border-radius:11px;
- border:1px solid #413653;background:#211b30;color:white;
- outline:none
+ border:1px solid #413653;background:#211b30;
+ color:white;outline:none
 }
 input:focus,select:focus{border-color:var(--purple)}
 .btn{
  border:1px solid #4b3b66;background:var(--panel2);
- color:white;padding:12px 16px;border-radius:11px;
- transition:.2s
+ color:white;padding:12px 16px;border-radius:11px
 }
-.btn:hover{background:#443064;transform:translateY(-1px)}
+.btn:hover{background:#443064}
 .primary{
  width:100%;background:linear-gradient(100deg,#7040c5,#a06bf5);
- border:0;font-weight:800;padding:15px;border-radius:12px;
- color:white
+ border:0;font-weight:bold;padding:15px;border-radius:12px;color:white
 }
 .primary:hover{filter:brightness(1.12)}
-.secondary{background:transparent}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stat{
  background:#211b30;border:1px solid #39304c;
  padding:15px;border-radius:13px
 }
-.stat strong{display:block;font-size:25px;color:var(--light);margin-top:6px}
-.stat span{font-size:11px;color:var(--muted);letter-spacing:1px}
+.stat strong{display:block;font-size:25px;color:var(--light);margin-top:7px}
+.stat span{font-size:11px;color:var(--muted)}
 .hidden{display:none!important}
 .badge{
  display:inline-block;padding:6px 11px;border-radius:30px;
- background:#35234e;color:var(--light);font-size:11px;font-weight:800
+ background:#35234e;color:var(--light);font-size:11px;font-weight:bold
 }
 .question-head{
  display:flex;justify-content:space-between;gap:10px;
@@ -98,12 +96,12 @@ input:focus,select:focus{border-color:var(--purple)}
 }
 .timer-track{height:8px;background:#30283d;border-radius:20px;margin:18px 0;overflow:hidden}
 .timer-fill{height:100%;width:100%;background:var(--purple);transition:width 1s linear}
-#question{font-size:clamp(20px,4vw,27px);line-height:1.45;margin:24px 0}
+#question{font-size:clamp(20px,4vw,27px);line-height:1.5;margin:24px 0}
 .answers{display:grid;gap:10px}
 .answer{
  text-align:left;width:100%;background:#211b30;
  border:1px solid #413653;color:white;padding:15px;
- border-radius:12px;line-height:1.4
+ border-radius:12px;line-height:1.5
 }
 .answer:hover:not(:disabled){border-color:var(--purple);background:#302443}
 .answer.correct{background:#124c3b;border-color:var(--green)}
@@ -115,27 +113,21 @@ input:focus,select:focus{border-color:var(--purple)}
 .good{color:var(--green)}
 .bad{color:var(--red)}
 .explanation{
- color:#bcb1d0;background:#201b2b;padding:13px;
- border-radius:11px;font-size:13px;line-height:1.6;margin-top:10px
+ color:#bcb1d0;background:#201b2b;padding:14px;
+ border-radius:11px;font-size:13px;line-height:1.7;margin-top:10px
 }
 .center{text-align:center}
-.big-number{font-size:54px;font-weight:900;color:var(--light);margin:15px 0}
-.progress-line{
- height:6px;background:#30283d;border-radius:10px;overflow:hidden;margin:12px 0
-}
-.progress-line div{height:100%;background:var(--purple)}
+.big-number{font-size:48px;font-weight:bold;color:var(--light);margin:18px 0}
 .list-item{
  display:flex;justify-content:space-between;gap:12px;
- padding:13px 0;border-bottom:1px solid #332b40;
- font-size:13px
+ padding:14px 0;border-bottom:1px solid #332b40;font-size:13px
 }
-.list-item:last-child{border:0}
 .achievement{
  background:#211b30;border:1px solid #413653;
  border-radius:12px;padding:13px;font-size:13px
 }
 .achievement.locked{opacity:.4;filter:grayscale(1)}
-.achievement strong{display:block;margin:5px 0}
+.achievement strong{display:block;margin:7px 0}
 .small{font-size:12px;color:var(--muted)}
 footer{text-align:center;padding:24px;color:#777085;font-size:11px}
 @media(max-width:520px){
@@ -151,210 +143,271 @@ footer{text-align:center;padding:24px;color:#777085;font-size:11px}
 <div class="app">
 
 <header>
- <div class="logo">THE ULTIMATE KNOWLEDGE CHALLENGE</div>
+ <div class="logo">МЭДЛЭГИЙН СОРИЛ · ОЮУНЫ ТУЛААН</div>
  <h1>BRAIN <span>RUSH</span></h1>
- <div class="tagline">Think fast. Learn more. Be unstoppable.</div>
+ <div class="tagline">Мэдлэгээ сорь. Оюунаа хөгжүүл.</div>
 </header>
 
 <div class="topbar">
- <div class="brand">◈ BRAIN RUSH 3.0</div>
+ <div class="brand">◈ BRAIN RUSH 4.0</div>
  <nav class="nav">
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('leaderboard',this)">🏆 Ranking</button>
-  <button onclick="showPage('profile',this)">Profile</button>
+  <button class="active" onclick="showPage('home',this)">Нүүр</button>
+  <button onclick="showPage('leaderboard',this)">🏆 Шилдгүүд</button>
+  <button onclick="showPage('profile',this)">Миний амжилт</button>
  </nav>
 </div>
 
-<!-- HOME -->
+<!-- НҮҮР -->
 <section id="home" class="page">
  <div class="panel">
-  <span class="badge">WELCOME TO BRAIN RUSH</span>
-  <h2 style="margin-top:17px">Ready to test your brain?</h2>
-  <p class="muted">Explore random questions from science, history, geography, technology, mathematics, culture and more.</p>
+  <span class="badge">ТАВТАЙ МОРИЛ</span>
+  <h2 style="margin-top:17px">Оюунаа сориход бэлэн үү?</h2>
+  <p class="muted">
+   Монгол болон дэлхийн мэдлэгийн олон төрлийн асуултад хариулж,
+   өөрийн мэдлэгийг шалгаарай.
+  </p>
 
   <div class="field">
-   <label>PLAYER 1 NAME</label>
-   <input id="name1" maxlength="18" placeholder="Enter your name">
+   <label>ТОГЛОГЧИЙН НЭР</label>
+   <input id="name1" maxlength="18" placeholder="Нэрээ оруулна уу">
   </div>
 
   <div class="field hidden" id="secondNameField">
-   <label>PLAYER 2 NAME</label>
-   <input id="name2" maxlength="18" placeholder="Enter second player's name">
+   <label>ХОЁР ДАХЬ ТОГЛОГЧИЙН НЭР</label>
+   <input id="name2" maxlength="18" placeholder="Хоёр дахь тоглогчийн нэр">
   </div>
 
   <div class="field">
-   <label>GAME MODE</label>
+   <label>ТОГЛОХ ГОРИМ</label>
    <select id="mode" onchange="toggleSecondPlayer()">
-    <option value="single">Single Player</option>
-    <option value="multi">Multiplayer — 2 Players</option>
+    <option value="single">Ганцаараа тоглох</option>
+    <option value="multi">Хоёр тоглогчоор тоглох</option>
    </select>
   </div>
 
   <div class="field">
-   <label>DIFFICULTY</label>
+   <label>ХҮНДИЙН ТҮВШИН</label>
    <select id="difficulty">
-    <option value="Mixed">Mixed — Random</option>
-    <option value="Easy">Easy</option>
-    <option value="Medium">Medium</option>
-    <option value="Hard">Hard</option>
+    <option value="Mixed">Холимог түвшин</option>
+    <option value="Easy">Хялбар</option>
+    <option value="Medium">Дунд</option>
+    <option value="Hard">Хүнд</option>
    </select>
   </div>
 
-  <button class="primary" onclick="startGame()">START GAME →</button>
-  <p class="small center" style="margin-top:14px">10 Questions · 15 Seconds · Unlimited Learning</p>
+  <button class="primary" onclick="startGame()">ТОГЛООМ ЭХЛҮҮЛЭХ →</button>
+  <p class="small center" style="margin-top:14px">
+   10 асуулт · Нэг асуултад 15 секунд
+  </p>
  </div>
 
  <div class="grid">
-  <div class="stat"><span>YOUR BEST SCORE</span><strong id="homeBest">0</strong></div>
-  <div class="stat"><span>TOTAL GAMES</span><strong id="homeGames">0</strong></div>
+  <div class="stat"><span>ТАНЫ ШИЛДЭГ ОНОО</span><strong id="homeBest">0</strong></div>
+  <div class="stat"><span>НИЙТ ТОГЛОЛТ</span><strong id="homeGames">0</strong></div>
  </div>
 </section>
 
-<!-- QUIZ -->
+<!-- ТОГЛООМ -->
 <section id="quiz" class="page hidden">
  <div class="panel">
   <div class="question-head">
-   <span id="activePlayer">PLAYER 1</span>
-   <span id="questionNumber">QUESTION 1 / 10</span>
-   <span id="liveScore">SCORE: 0</span>
+   <span id="activePlayer">ТОГЛОГЧ 1</span>
+   <span id="questionNumber">1 / 10</span>
+   <span id="liveScore">ОНОО: 0</span>
   </div>
 
   <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
 
   <div class="question-head">
-   <span id="difficultyTag" class="badge">MIXED</span>
-   <span id="timerText">15 seconds</span>
+   <span id="difficultyTag" class="badge">ХОЛИМОГ</span>
+   <span id="timerText">15 секунд</span>
   </div>
 
-  <h2 id="question">Question</h2>
+  <h2 id="question">Асуулт</h2>
   <div id="answers" class="answers"></div>
 
   <div class="actions">
-   <button id="hintBtn" class="btn" onclick="useHint()">💡 Hint</button>
-   <button id="skipBtn" class="btn" onclick="skipQuestion()">Skip →</button>
+   <button id="hintBtn" class="btn" onclick="useHint()">💡 Сэжүүр</button>
+   <button id="skipBtn" class="btn" onclick="skipQuestion()">Алгасах →</button>
   </div>
 
   <div id="feedback"></div>
   <div id="explanation" class="explanation hidden"></div>
-  <button id="nextBtn" class="primary hidden" style="margin-top:17px" onclick="nextQuestion()">NEXT QUESTION →</button>
+  <button id="nextBtn" class="primary hidden" style="margin-top:17px" onclick="nextQuestion()">ДАРААГИЙН АСУУЛТ →</button>
  </div>
 
  <div class="grid">
-  <div class="stat"><span>STREAK</span><strong id="streak">0 🔥</strong></div>
-  <div class="stat"><span>ACCURACY</span><strong id="accuracy">0%</strong></div>
+  <div class="stat"><span>ДАРААЛСАН ЗӨВ ХАРИУЛТ</span><strong id="streak">0 🔥</strong></div>
+  <div class="stat"><span>ЗӨВ ХАРИУЛТЫН ХУВЬ</span><strong id="accuracy">0%</strong></div>
  </div>
 </section>
 
-<!-- RESULTS -->
+<!-- ҮР ДҮН -->
 <section id="results" class="page hidden">
  <div class="panel center">
-  <span class="badge">CHALLENGE COMPLETED</span>
-  <h2 style="margin-top:18px" id="resultTitle">YOUR RESULTS</h2>
-  <div class="big-number" id="finalScore">0 / 10</div>
+  <span class="badge">ТОГЛОЛТ ДУУСЛАА</span>
+  <h2 style="margin-top:18px" id="resultTitle">ТАНЫ ҮР ДҮН</h2>
+  <div class="big-number" id="finalScore">0 ОНОО</div>
   <p id="resultMessage" class="muted"></p>
 
   <div class="grid" style="text-align:left;margin:25px 0">
-   <div class="stat"><span>CORRECT ANSWERS</span><strong id="correctCount">0</strong></div>
-   <div class="stat"><span>WRONG ANSWERS</span><strong id="wrongCount">0</strong></div>
-   <div class="stat"><span>ACCURACY</span><strong id="finalAccuracy">0%</strong></div>
-   <div class="stat"><span>BEST STREAK</span><strong id="bestStreak">0</strong></div>
+   <div class="stat"><span>ЗӨВ ХАРИУЛТ</span><strong id="correctCount">0</strong></div>
+   <div class="stat"><span>БУРУУ ХАРИУЛТ</span><strong id="wrongCount">0</strong></div>
+   <div class="stat"><span>АМЖИЛТЫН ХУВЬ</span><strong id="finalAccuracy">0%</strong></div>
+   <div class="stat"><span>ХАМГИЙН УРТ ДАРААЛАЛ</span><strong id="bestStreak">0</strong></div>
   </div>
 
   <div id="winnerBox" class="stat hidden" style="margin-bottom:20px"></div>
-  <button class="primary" onclick="reviewGame()">REVIEW ANSWERS</button>
-  <button class="btn" style="width:100%;margin-top:10px" onclick="playAgain()">PLAY AGAIN ↻</button>
-  <button class="btn" style="width:100%;margin-top:10px" onclick="showPage('home')">BACK HOME</button>
+  <button class="primary" onclick="reviewGame()">ХАРИУЛТАА ШАЛГАХ</button>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="playAgain()">ДАХИН ТОГЛОХ ↻</button>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="showPage('home')">НҮҮР ХУУДАС</button>
  </div>
 </section>
 
-<!-- REVIEW -->
+<!-- ХАРИУЛТ ШАЛГАХ -->
 <section id="review" class="page hidden">
  <div class="panel">
-  <h2>Answer Review</h2>
-  <p class="muted">Learn from every question.</p>
+  <h2>Хариултын тайлбар</h2>
+  <p class="muted">Алдаанаасаа суралцаж, мэдлэгээ нэмэгдүүлээрэй.</p>
   <div id="reviewList"></div>
-  <button class="primary" onclick="showPage('home')">BACK HOME</button>
+  <button class="primary" onclick="showPage('home')">НҮҮР ХУУДАС РУУ БУЦАХ</button>
  </div>
 </section>
 
-<!-- LEADERBOARD -->
+<!-- ШИЛДГҮҮД -->
 <section id="leaderboard" class="page hidden">
  <div class="panel">
-  <span class="badge">TOP PLAYERS</span>
-  <h2 style="margin-top:15px">🏆 Leaderboard</h2>
-  <p class="muted">Your best local game records.</p>
+  <span class="badge">ШИЛДЭГ ТОГЛОГЧИД</span>
+  <h2 style="margin-top:15px">🏆 Онооны жагсаалт</h2>
+  <p class="muted">Энэ төхөөрөмж дээр хадгалагдсан шилдэг тоглолтууд.</p>
   <div id="rankingList"></div>
-  <button class="btn" onclick="clearRanking()">Clear leaderboard</button>
+  <button class="btn" onclick="clearRanking()">Жагсаалт цэвэрлэх</button>
  </div>
 </section>
 
-<!-- PROFILE -->
+<!-- ПРОФАЙЛ -->
 <section id="profile" class="page hidden">
  <div class="panel">
-  <span class="badge">PLAYER PROFILE</span>
-  <h2 style="margin-top:15px">Your progress</h2>
+  <span class="badge">ТОГЛОГЧИЙН МЭДЭЭЛЭЛ</span>
+  <h2 style="margin-top:15px">Миний ахиц</h2>
   <div class="grid">
-   <div class="stat"><span>TOTAL GAMES</span><strong id="profileGames">0</strong></div>
-   <div class="stat"><span>BEST SCORE</span><strong id="profileBest">0</strong></div>
-   <div class="stat"><span>TOTAL POINTS</span><strong id="totalPoints">0</strong></div>
-   <div class="stat"><span>AVERAGE ACCURACY</span><strong id="averageAccuracy">0%</strong></div>
+   <div class="stat"><span>НИЙТ ТОГЛОЛТ</span><strong id="profileGames">0</strong></div>
+   <div class="stat"><span>ШИЛДЭГ ОНОО</span><strong id="profileBest">0</strong></div>
+   <div class="stat"><span>НИЙТ ОНОО</span><strong id="totalPoints">0</strong></div>
+   <div class="stat"><span>ДУНДАЖ АМЖИЛТ</span><strong id="averageAccuracy">0%</strong></div>
   </div>
  </div>
 
  <div class="panel">
-  <h2>🏅 Achievements</h2>
+  <h2>🏅 Амжилтууд</h2>
   <div id="achievementList" class="grid"></div>
  </div>
 </section>
 
-<footer>BRAIN RUSH 3.0 · CHALLENGE YOUR MIND</footer>
+<footer>BRAIN RUSH · МЭДЛЭГЭЭ НЭМЭГДҮҮЛ, ОЮУНАА ХӨГЖҮҮЛ</footer>
 </div>
 
 <script>
-// =====================================
-// QUESTION DATABASE
-// =====================================
+
+// ========================================
+// АСУУЛТЫН САН
+// ========================================
 
 const questionsBank = [
-{q:"What is the capital of Mongolia?",a:["Seoul","Ulaanbaatar","Tokyo","Beijing"],c:1,d:"Easy",cat:"Geography",e:"Ulaanbaatar is the capital and largest city of Mongolia."},
-{q:"How many planets are in our Solar System?",a:["7","8","9","10"],c:1,d:"Easy",cat:"Science",e:"There are eight recognized planets in our Solar System."},
-{q:"What is 12 × 5?",a:["50","55","60","65"],c:2,d:"Easy",cat:"Math",e:"12 multiplied by 5 equals 60."},
-{q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],c:1,d:"Easy",cat:"Science",e:"Mars has a reddish appearance due to iron oxide."},
-{q:"What is the largest ocean on Earth?",a:["Atlantic","Indian","Pacific","Arctic"],c:2,d:"Easy",cat:"Geography",e:"The Pacific Ocean is the largest ocean on Earth."},
-{q:"Which animal is the largest mammal?",a:["Elephant","Blue whale","Giraffe","Shark"],c:1,d:"Easy",cat:"Nature",e:"The blue whale is the largest known mammal."},
-{q:"What is the chemical symbol for water?",a:["CO2","O2","H2O","NaCl"],c:2,d:"Easy",cat:"Science",e:"A water molecule contains two hydrogen atoms and one oxygen atom."},
-{q:"How many sides does a hexagon have?",a:["5","6","7","8"],c:1,d:"Easy",cat:"Math",e:"A hexagon is a six-sided polygon."},
-{q:"Which language is spoken in Brazil?",a:["Spanish","Portuguese","French","Italian"],c:1,d:"Easy",cat:"Culture",e:"Portuguese is the official language of Brazil."},
-{q:"Which is the closest star to Earth?",a:["Sirius","The Sun","Polaris","Vega"],c:1,d:"Easy",cat:"Science",e:"The Sun is our nearest star."},
 
-{q:"What does CPU stand for?",a:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing User"],c:0,d:"Medium",cat:"Technology",e:"CPU means Central Processing Unit."},
-{q:"Who wrote Romeo and Juliet?",a:["Charles Dickens","William Shakespeare","Jane Austen","Mark Twain"],c:1,d:"Medium",cat:"Literature",e:"William Shakespeare wrote this famous tragedy."},
-{q:"What is the chemical symbol for gold?",a:["Ag","Gd","Au","Go"],c:2,d:"Medium",cat:"Science",e:"Au comes from the Latin word aurum."},
-{q:"Where are the Pyramids of Giza?",a:["Greece","Egypt","Mexico","India"],c:1,d:"Medium",cat:"History",e:"The famous Pyramids of Giza are in Egypt."},
-{q:"What is the square root of 144?",a:["10","11","12","14"],c:2,d:"Medium",cat:"Math",e:"12 × 12 = 144."},
-{q:"Which language is mainly used to style web pages?",a:["HTML","CSS","Python","SQL"],c:1,d:"Medium",cat:"Technology",e:"CSS controls the visual style and layout of websites."},
-{q:"What is the smallest prime number?",a:["0","1","2","3"],c:2,d:"Medium",cat:"Math",e:"2 is the smallest prime number and the only even prime."},
-{q:"What gas do plants absorb during photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2,d:"Medium",cat:"Science",e:"Plants absorb carbon dioxide during photosynthesis."},
-{q:"In which year did the Titanic sink?",a:["1905","1912","1920","1935"],c:1,d:"Medium",cat:"History",e:"The Titanic sank in 1912."},
-{q:"Which instrument has 88 keys?",a:["Guitar","Piano","Violin","Flute"],c:1,d:"Medium",cat:"Music",e:"A standard modern piano has 88 keys."},
+{q:"Монгол Улсын нийслэл аль хот вэ?",a:["Дархан","Улаанбаатар","Эрдэнэт","Ховд"],c:1,d:"Easy",cat:"Монгол",e:"Улаанбаатар хот нь Монгол Улсын нийслэл юм."},
 
-{q:"What is the hardest natural substance?",a:["Iron","Diamond","Quartz","Granite"],c:1,d:"Hard",cat:"Science",e:"Diamond is the hardest naturally occurring mineral on the Mohs scale."},
-{q:"Which element has atomic number 1?",a:["Helium","Oxygen","Hydrogen","Carbon"],c:2,d:"Hard",cat:"Science",e:"Hydrogen has one proton, giving it atomic number 1."},
-{q:"What is the approximate speed of light in vacuum?",a:["300,000 km/s","30,000 km/s","150,000 km/s","3,000 km/s"],c:0,d:"Hard",cat:"Science",e:"Light travels at approximately 299,792 kilometers per second."},
-{q:"What is the largest internal organ in the human body?",a:["Heart","Liver","Lung","Kidney"],c:1,d:"Hard",cat:"Biology",e:"The liver is the largest internal organ."},
-{q:"What is pi rounded to two decimal places?",a:["3.12","3.14","3.16","3.18"],c:1,d:"Hard",cat:"Math",e:"Pi is approximately 3.14159."},
-{q:"Who developed the theory of general relativity?",a:["Isaac Newton","Albert Einstein","Galileo","Nikola Tesla"],c:1,d:"Hard",cat:"Science",e:"Albert Einstein published general relativity in 1915."},
-{q:"Which is the largest desert in the world?",a:["Sahara","Gobi","Antarctic Desert","Arabian Desert"],c:2,d:"Hard",cat:"Geography",e:"Antarctica is technically the world's largest desert."},
-{q:"Which data structure follows FIFO?",a:["Stack","Queue","Tree","Graph"],c:1,d:"Hard",cat:"Technology",e:"FIFO means First In, First Out. A queue follows this rule."},
-{q:"What is the powerhouse of the cell?",a:["Nucleus","Ribosome","Mitochondrion","Membrane"],c:2,d:"Hard",cat:"Biology",e:"Mitochondria produce most of the energy used by cells."},
-{q:"Which number is represented by Roman numeral XL?",a:["30","40","50","60"],c:1,d:"Hard",cat:"History",e:"XL means 50 minus 10, which equals 40."}
+{q:"Монгол Улсын төрийн далбаа хэдэн өнгөтэй вэ?",a:["Хоёр","Гурав","Дөрөв","Тав"],c:1,d:"Easy",cat:"Монгол",e:"Монгол Улсын төрийн далбаа улаан, хөх, улаан гэсэн гурван босоо өнгийн хэсэгтэй."},
+
+{q:"Монгол Улсын мөнгөн тэмдэгтийг юу гэдэг вэ?",a:["Юань","Төгрөг","Рубль","Вон"],c:1,d:"Easy",cat:"Монгол",e:"Монгол Улсын үндэсний мөнгөн тэмдэгт нь төгрөг юм."},
+
+{q:"Монголын хамгийн өндөр уул аль вэ?",a:["Отгонтэнгэр","Хүйтэн оргил","Богд хан","Асралт хайрхан"],c:1,d:"Easy",cat:"Монгол",e:"Алтай Таван Богдын Хүйтэн оргил нь Монголын хамгийн өндөр цэг юм."},
+
+{q:"Монгол Улс хэдэн аймагтай вэ?",a:["18","20","21","23"],c:2,d:"Medium",cat:"Монгол",e:"Монгол Улс 21 аймагтай."},
+
+{q:"Чингис хаан хэдэн онд Их Монгол Улсыг байгуулсан бэ?",a:["1189","1206","1227","1260"],c:1,d:"Medium",cat:"Монгол",e:"1206 онд Тэмүжин Их Монгол Улсын хаанд өргөмжлөгдсөн."},
+
+{q:"Монголын уламжлалт бичгийг юу гэдэг вэ?",a:["Кирилл бичиг","Монгол бичиг","Латин бичиг","Рун бичиг"],c:1,d:"Easy",cat:"Монгол",e:"Монгол бичиг нь босоо бичлэгийн уламжлалтай."},
+
+{q:"Монголын үндэсний их баяр наадам хэдэн төрөлтэй вэ?",a:["2","3","4","5"],c:1,d:"Easy",cat:"Монгол",e:"Үндэсний их баяр наадмын үндсэн гурван төрөл нь бөх, сур, хурдан морь юм."},
+
+{q:"Монгол Улсын төрийн дууллын үгэнд ямар ойлголт гардаг вэ?",a:["Эх орон","Далай тэнгис","Сансар","Цөл"],c:0,d:"Medium",cat:"Монгол",e:"Төрийн дуулалд эх орон, тусгаар тогтнол, ард түмний тухай өгүүлдэг."},
+
+{q:"Хөвсгөл нуур аль аймагт оршдог вэ?",a:["Архангай","Хөвсгөл","Завхан","Булган"],c:1,d:"Easy",cat:"Монгол",e:"Хөвсгөл нуур нь Хөвсгөл аймагт оршдог."},
+
+{q:"Монголын говийн хамгийн алдартай үлэг гүрвэлийн олдворт газруудын нэг аль вэ?",a:["Баянзаг","Тэрэлж","Хархорин","Хөвсгөл"],c:0,d:"Medium",cat:"Монгол",e:"Баянзаг нь үлэг гүрвэлийн олдвороороо дэлхийд алдартай."},
+
+{q:"Монгол Улсын үндэсний баяр цагаан сар аль улиралд тохиодог вэ?",a:["Зун","Намар","Өвөл","Хавар"],c:3,d:"Easy",cat:"Монгол",e:"Цагаан сар нь билгийн тооллын хаврын эхэн сарын баяр юм."},
+
+{q:"Дэлхийн хамгийн том далай аль вэ?",a:["Атлантын далай","Энэтхэгийн далай","Номхон далай","Хойд мөсөн далай"],c:2,d:"Easy",cat:"Газарзүй",e:"Номхон далай нь дэлхийн хамгийн том далай юм."},
+
+{q:"Дэлхийн хамгийн өндөр уул аль вэ?",a:["К2","Эверест","Килиманжаро","Эльбрус"],c:1,d:"Easy",cat:"Газарзүй",e:"Эверест уул нь далайн түвшнээс дээших өндрөөрөө дэлхийн хамгийн өндөр уул."},
+
+{q:"Япон улсын нийслэл аль вэ?",a:["Осака","Киото","Токио","Нагоя"],c:2,d:"Easy",cat:"Газарзүй",e:"Токио бол Япон улсын нийслэл юм."},
+
+{q:"Египетийн алдарт пирамидууд аль газарт байдаг вэ?",a:["Гиза","Афина","Ром","Дели"],c:0,d:"Easy",cat:"Түүх",e:"Гизагийн пирамидууд Египет улсад байдаг."},
+
+{q:"Дэлхийн хамгийн том тив аль вэ?",a:["Африк","Европ","Ази","Австрали"],c:2,d:"Easy",cat:"Газарзүй",e:"Ази тив нь газар нутгийн хэмжээгээр хамгийн том тив юм."},
+
+{q:"Бразил улсын албан ёсны хэл аль вэ?",a:["Испани","Португал","Франц","Итали"],c:1,d:"Medium",cat:"Дэлхий",e:"Бразил улсын албан ёсны хэл нь португал хэл юм."},
+
+{q:"Дэлхийн хамгийн том халуун цөл аль вэ?",a:["Говь","Сахар","Арабын цөл","Калахари"],c:1,d:"Medium",cat:"Газарзүй",e:"Сахарын цөл бол дэлхийн хамгийн том халуун цөл юм."},
+
+{q:"Австралийн нийслэл аль вэ?",a:["Сидней","Мельбурн","Канберра","Перт"],c:2,d:"Medium",cat:"Газарзүй",e:"Австралийн нийслэл нь Канберра хот юм."},
+
+{q:"Нарны аймагт хэдэн гараг байдаг вэ?",a:["7","8","9","10"],c:1,d:"Easy",cat:"Шинжлэх ухаан",e:"Нарны аймагт албан ёсоор хүлээн зөвшөөрөгдсөн найман гараг бий."},
+
+{q:"Улаан гараг гэж аль гарагийг нэрлэдэг вэ?",a:["Сугар","Ангараг","Бархасбадь","Буд"],c:1,d:"Easy",cat:"Шинжлэх ухаан",e:"Ангараг гараг гадаргуугийн төмрийн ислийн улмаас улаавтар өнгөтэй харагддаг."},
+
+{q:"Усны химийн томьёо аль вэ?",a:["CO2","O2","H2O","NaCl"],c:2,d:"Easy",cat:"Хими",e:"Усны молекул хоёр устөрөгч, нэг хүчилтөрөгчийн атомоос тогтдог."},
+
+{q:"Хүний биед цус шахах үүрэгтэй эрхтэн аль вэ?",a:["Уушги","Зүрх","Элэг","Бөөр"],c:1,d:"Easy",cat:"Биологи",e:"Зүрх нь цусыг биеэр эргэлдүүлэх үүрэгтэй."},
+
+{q:"Ургамал фотосинтезийн үед ямар хий шингээдэг вэ?",a:["Хүчилтөрөгч","Азот","Нүүрсхүчлийн хий","Устөрөгч"],c:2,d:"Medium",cat:"Биологи",e:"Ургамал фотосинтезийн явцад нүүрсхүчлийн хий ашигладаг."},
+
+{q:"Алтны химийн тэмдэглэгээ аль вэ?",a:["Ag","Au","Fe","Al"],c:1,d:"Medium",cat:"Хими",e:"Au нь латин aurum буюу алт гэсэн үгнээс гаралтай."},
+
+{q:"Компьютерийн CPU ямар үүрэгтэй вэ?",a:["Дуу гаргах","Төв боловсруулалт хийх","Зураг хэвлэх","Цэнэг хадгалах"],c:1,d:"Medium",cat:"Технологи",e:"CPU нь компьютерийн заавар, өгөгдлийг боловсруулдаг төв процессор юм."},
+
+{q:"Вэб хуудасны загварыг тохируулахад голчлон ямар хэл ашигладаг вэ?",a:["HTML","CSS","Python","SQL"],c:1,d:"Medium",cat:"Технологи",e:"CSS нь вэб хуудасны өнгө, хэмжээ, байрлал болон дизайныг тохируулдаг."},
+
+{q:"Хамгийн бага анхны тоо аль вэ?",a:["0","1","2","4"],c:2,d:"Medium",cat:"Математик",e:"2 бол хамгийн бага анхны тоо бөгөөд цорын ганц тэгш анхны тоо юм."},
+
+{q:"144-ийн квадрат язгуур хэд вэ?",a:["10","11","12","14"],c:2,d:"Medium",cat:"Математик",e:"12 × 12 = 144."},
+
+{q:"Гэрлийн хурд ойролцоогоор хэд вэ?",a:["300,000 км/с","30,000 км/с","150,000 км/с","3,000 км/с"],c:0,d:"Hard",cat:"Физик",e:"Вакуум дахь гэрлийн хурд ойролцоогоор секундэд 300,000 километр."},
+
+{q:"Хүний биеийн хамгийн том дотор эрхтэн аль вэ?",a:["Зүрх","Элэг","Уушги","Бөөр"],c:1,d:"Hard",cat:"Биологи",e:"Элэг нь хүний биеийн хамгийн том дотор эрхтэн юм."},
+
+{q:"Пи тоог хоёр орны нарийвчлалтай тоймловол хэд вэ?",a:["3.12","3.14","3.16","3.18"],c:1,d:"Medium",cat:"Математик",e:"Пи тооны ойролцоо утга 3.14159."},
+
+{q:"Харьцангуйн ерөнхий онолыг хэн боловсруулсан бэ?",a:["Исаак Ньютон","Альберт Эйнштейн","Галилео Галилей","Никола Тесла"],c:1,d:"Hard",cat:"Шинжлэх ухаан",e:"Альберт Эйнштейн харьцангуйн ерөнхий онолоо 1915 онд боловсруулсан."},
+
+{q:"Эсийн энерги үүсгэх үйл ажиллагаанд гол үүрэгтэй эрхтэнцэр аль вэ?",a:["Бөөм","Рибосом","Митохондри","Эсийн хана"],c:2,d:"Hard",cat:"Биологи",e:"Митохондри нь эсийн ашиглах энерги үүсгэхэд гол үүрэгтэй."},
+
+{q:"Ромео Жульетта зохиолыг хэн бичсэн бэ?",a:["Чарльз Диккенс","Уильям Шекспир","Марк Твен","Жейн Остин"],c:1,d:"Medium",cat:"Урлаг",e:"Уильям Шекспир алдарт эмгэнэлт жүжиг Ромео Жульеттаг бичсэн."},
+
+{q:"Төгөлдөр хуур стандарт хэдэн товчлууртай вэ?",a:["66","76","88","100"],c:2,d:"Medium",cat:"Хөгжим",e:"Стандарт төгөлдөр хуур 88 товчлууртай."},
+
+{q:"Дэлхийн хамгийн том хөхтөн амьтан аль вэ?",a:["Заан","Цэнхэр халим","Анааш","Акул"],c:1,d:"Easy",cat:"Амьтан",e:"Цэнхэр халим бол дэлхийн хамгийн том хөхтөн амьтан."},
+
+{q:"Гурвалжны дотоод өнцгүүдийн нийлбэр хэд вэ?",a:["90°","180°","270°","360°"],c:1,d:"Medium",cat:"Математик",e:"Евклидийн геометрт гурвалжны дотоод өнцгүүдийн нийлбэр 180 градус."},
+
+{q:"Дэлхийн хамгийн том арал аль вэ?",a:["Мадагаскар","Гренланд","Борнео","Шинэ Гвиней"],c:1,d:"Hard",cat:"Газарзүй",e:"Гренланд нь эх газар гэж тооцогдохгүй хамгийн том арал юм."},
+
+{q:"Хүний ДНХ-ийн бүтцийг ямар хэлбэртэй гэж тодорхойлдог вэ?",a:["Нэг шулуун гинж","Давхар мушгиа","Дугуй хавтан","Гурвалжин"],c:1,d:"Hard",cat:"Биологи",e:"ДНХ-ийн бүтэц нь давхар мушгиа хэлбэртэй."},
+
+{q:"Ромын тоогоор XL хэдийг илэрхийлдэг вэ?",a:["30","40","50","60"],c:1,d:"Hard",cat:"Математик",e:"XL нь 50-аас 10-ыг хассан 40 гэсэн утгатай."},
+
+{q:"Хамгийн том дотоод шүүрлийн булчирхай аль вэ?",a:["Бамбай булчирхай","Нойр булчирхай","Бөөрний дээд булчирхай","Өнчин тархи"],c:0,d:"Hard",cat:"Биологи",e:"Бамбай булчирхай нь дотоод шүүрлийн том булчирхайнуудын нэг юм."}
+
 ];
 
-// =====================================
-// GAME DATA
-// =====================================
+// ========================================
+// ТОГЛООМЫН ӨГӨГДӨЛ
+// ========================================
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 let gameQuestions=[];
 let current=0;
@@ -368,13 +421,11 @@ let activePlayer=0;
 let streak=0;
 let bestStreak=0;
 let answersLog=[];
-let usedHint=false;
-let hintUsed=false;
 let gamesFinished=false;
 
 function loadData(){
  try{
-  return JSON.parse(localStorage.getItem("brainRushData")) || {
+  return JSON.parse(localStorage.getItem("brainRushMN"))||{
    games:0,points:0,best:0,correct:0,answered:0,
    ranking:[],achievements:[]
   };
@@ -387,10 +438,8 @@ let data=loadData();
 
 function saveData(){
  try{
-  localStorage.setItem("brainRushData",JSON.stringify(data));
- }catch(e){
-  console.warn("Local storage unavailable");
- }
+  localStorage.setItem("brainRushMN",JSON.stringify(data));
+ }catch(e){}
 }
 
 function shuffle(arr){
@@ -402,22 +451,25 @@ function shuffle(arr){
  return result;
 }
 
-// =====================================
-// NAVIGATION
-// =====================================
+// ========================================
+// ХУУДАС ШИЛЖИХ
+// ========================================
 
 function showPage(page,button){
  clearInterval(timer);
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  $(page).classList.remove("hidden");
+
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
  if(button)button.classList.add("active");
  else{
-  const navButtons=document.querySelectorAll(".nav button");
-  if(page==="home")navButtons[0].classList.add("active");
-  if(page==="leaderboard")navButtons[1].classList.add("active");
-  if(page==="profile")navButtons[2].classList.add("active");
+  const buttons=document.querySelectorAll(".nav button");
+  if(page==="home")buttons[0].classList.add("active");
+  if(page==="leaderboard")buttons[1].classList.add("active");
+  if(page==="profile")buttons[2].classList.add("active");
  }
+
  if(page==="home")updateHome();
  if(page==="leaderboard")renderLeaderboard();
  if(page==="profile")renderProfile();
@@ -427,57 +479,58 @@ function toggleSecondPlayer(){
  $("secondNameField").classList.toggle("hidden",$("mode").value!=="multi");
 }
 
-// =====================================
-// START GAME
-// =====================================
+// ========================================
+// ТОГЛООМ ЭХЛҮҮЛЭХ
+// ========================================
 
 function startGame(){
- const n1=$("name1").value.trim()||"Player 1";
- const n2=$("name2").value.trim()||"Player 2";
+ const n1=$("name1").value.trim()||"Тоглогч 1";
+ const n2=$("name2").value.trim()||"Тоглогч 2";
 
  mode=$("mode").value;
  players=mode==="multi"?[n1,n2]:[n1];
  scores=players.map(()=>0);
 
  const difficulty=$("difficulty").value;
+
  let pool=difficulty==="Mixed"
   ?questionsBank
   :questionsBank.filter(q=>q.d===difficulty);
 
- gameQuestions=shuffle(pool).slice(0,10);
-
- if(gameQuestions.length<10){
-  alert("Not enough questions in this difficulty.");
+ if(pool.length<10){
+  alert("Энэ түвшинд хангалттай асуулт алга байна.");
   return;
  }
 
+ gameQuestions=shuffle(pool).slice(0,10);
  current=0;
  activePlayer=0;
  streak=0;
  bestStreak=0;
  answersLog=[];
  gamesFinished=false;
+
  showPage("quiz");
  showQuestion();
 }
 
-// =====================================
-// QUESTION
-// =====================================
+// ========================================
+// АСУУЛТ ХАРУУЛАХ
+// ========================================
 
 function showQuestion(){
  locked=false;
  timeLeft=15;
- usedHint=false;
- hintUsed=false;
 
  const q=gameQuestions[current];
 
  $("activePlayer").textContent=players[activePlayer].toUpperCase();
- $("questionNumber").textContent=`QUESTION ${current+1} / 10`;
- $("liveScore").textContent="SCORE: "+scores[activePlayer];
- $("difficultyTag").textContent=q.d.toUpperCase()+" · "+q.cat.toUpperCase();
- $("timerText").textContent="15 seconds";
+ $("questionNumber").textContent=`АСУУЛТ ${current+1} / 10`;
+ $("liveScore").textContent="ОНОО: "+scores[activePlayer];
+ $("difficultyTag").textContent=q.d==="Easy"?"ХЯЛБАР · "+q.cat:
+  q.d==="Medium"?"ДУНД · "+q.cat:"ХҮНД · "+q.cat;
+
+ $("timerText").textContent="15 секунд";
  $("question").textContent=q.q;
  $("feedback").textContent="";
  $("feedback").className="";
@@ -485,16 +538,18 @@ function showQuestion(){
  $("nextBtn").classList.add("hidden");
  $("hintBtn").disabled=false;
  $("skipBtn").disabled=false;
- $("hintBtn").style.opacity="1";
+ $("hintBtn").textContent="💡 Сэжүүр";
  $("timerFill").style.width="100%";
 
  $("answers").innerHTML="";
 
- const options=q.a.map((answer,index)=>({answer,correct:index===q.c}));
- const shuffled=shuffle(options);
- q.displayed=shuffled;
+ const options=shuffle(q.a.map((answer,index)=>({
+  answer,correct:index===q.c
+ })));
 
- shuffled.forEach((item,index)=>{
+ q.displayed=options;
+
+ options.forEach((item,index)=>{
   const btn=document.createElement("button");
   btn.className="answer";
   btn.textContent=String.fromCharCode(65+index)+". "+item.answer;
@@ -506,22 +561,27 @@ function showQuestion(){
  startTimer();
 }
 
+// ========================================
+// ХУГАЦААНЫ СИСТЕМ
+// ========================================
+
 function startTimer(){
  clearInterval(timer);
  timer=setInterval(()=>{
   if(locked)return;
   timeLeft--;
-  $("timerText").textContent=timeLeft+" seconds";
+  $("timerText").textContent=timeLeft+" секунд";
   $("timerFill").style.width=(timeLeft/15*100)+"%";
+
   if(timeLeft<=0){
    checkAnswer(-1);
   }
  },1000);
 }
 
-// =====================================
-// ANSWERS
-// =====================================
+// ========================================
+// ХАРИУЛТ ШАЛГАХ
+// ========================================
 
 function checkAnswer(index){
  if(locked)return;
@@ -546,19 +606,17 @@ function checkAnswer(index){
   bestStreak=Math.max(bestStreak,streak);
   earned=10+(streak>=3?5:0)+(timeLeft>=10?2:0);
   scores[activePlayer]+=earned;
-  $("feedback").textContent="✓ CORRECT! +"+earned+" POINTS";
+  $("feedback").textContent="✓ ЗӨВ! +"+earned+" ОНОО";
   $("feedback").className="good";
  }else{
   streak=0;
-  $("feedback").textContent=index===-1?"⌛ TIME'S UP!":"✗ INCORRECT!";
+  $("feedback").textContent=index===-1?"⌛ ХУГАЦАА ДУУСЛАА!":"✗ БУРУУ ХАРИУЛТ!";
   $("feedback").className="bad";
  }
 
- if(index===-1)streak=0;
-
  answersLog.push({
   question:q.q,
-  chosen:index===-1?"No answer":q.displayed[index].answer,
+  chosen:index===-1?"Хариулаагүй":q.displayed[index].answer,
   correct:q.displayed[correctIndex].answer,
   explanation:q.e,
   isCorrect:correct,
@@ -567,63 +625,70 @@ function checkAnswer(index){
 
  $("explanation").textContent="💡 "+q.e;
  $("explanation").classList.remove("hidden");
- $("liveScore").textContent="SCORE: "+scores[activePlayer];
+ $("liveScore").textContent="ОНОО: "+scores[activePlayer];
  $("nextBtn").classList.remove("hidden");
- $("nextBtn").textContent=current===9?"FINISH GAME →":"NEXT QUESTION →";
+ $("nextBtn").textContent=current===9?"ҮР ДҮН ХАРАХ →":"ДАРААГИЙН АСУУЛТ →";
  $("hintBtn").disabled=true;
  $("skipBtn").disabled=true;
+
  updateLiveStats();
+}
+
+// ========================================
+// СЭЖҮҮР
+// ========================================
+
+function useHint(){
+ if(locked||$("hintBtn").disabled)return;
+
+ const q=gameQuestions[current];
+ const buttons=[...document.querySelectorAll(".answer")];
+ const wrong=buttons.filter((b,i)=>!q.displayed[i].correct&&!b.disabled);
+
+ shuffle(wrong).slice(0,2).forEach(b=>{
+  b.disabled=true;
+  b.style.opacity=".25";
+  b.textContent="—";
+ });
+
+ $("hintBtn").disabled=true;
+ $("hintBtn").textContent="СЭЖҮҮР АШИГЛАСАН";
 }
 
 function skipQuestion(){
  checkAnswer(-1);
 }
 
-// =====================================
-// HINT
-// =====================================
-
-function useHint(){
- if(locked||hintUsed)return;
- hintUsed=true;
- const q=gameQuestions[current];
- const buttons=[...document.querySelectorAll(".answer")];
- const wrong=buttons.filter((b,i)=>!q.displayed[i].correct&&!b.disabled);
- shuffle(wrong).slice(0,2).forEach(b=>{
-  b.disabled=true;
-  b.style.opacity=".25";
-  b.textContent="—";
- });
- $("hintBtn").disabled=true;
- $("hintBtn").textContent="HINT USED";
-}
-
-// =====================================
-// NEXT QUESTION
-// =====================================
+// ========================================
+// ДАРААГИЙН АСУУЛТ
+// ========================================
 
 function nextQuestion(){
  current++;
+
  if(current>=gameQuestions.length){
   finishGame();
   return;
  }
- if(mode==="multi"){
-  activePlayer=(activePlayer+1)%2;
- }
+
+ if(mode==="multi")activePlayer=(activePlayer+1)%2;
+
  showQuestion();
 }
 
 function updateLiveStats(){
  $("streak").textContent=streak+" 🔥";
+
  const correct=answersLog.filter(a=>a.isCorrect).length;
- const accuracy=answersLog.length?Math.round(correct/answersLog.length*100):0;
+ const accuracy=answersLog.length
+  ?Math.round(correct/answersLog.length*100):0;
+
  $("accuracy").textContent=accuracy+"%";
 }
 
-// =====================================
-// FINISH GAME
-// =====================================
+// ========================================
+// ТОГЛОЛТ ДУУСГАХ
+// ========================================
 
 function finishGame(){
  clearInterval(timer);
@@ -643,54 +708,66 @@ function finishGame(){
   data.best=Math.max(data.best,scores[0]);
  }
 
- const sortedScores=[...scores].sort((a,b)=>b-a);
- const record={
+ data.ranking.push({
   name:players[0],
   score:mode==="single"?scores[0]:Math.max(...scores),
-  mode:mode==="single"?"Single":"Multiplayer",
-  date:new Date().toLocaleDateString()
- };
+  mode:mode==="single"?"Ганцаарчилсан":"Хос тоглолт",
+  date:new Date().toLocaleDateString("mn-MN")
+ });
 
- data.ranking.push(record);
  data.ranking.sort((a,b)=>b.score-a.score);
  data.ranking=data.ranking.slice(0,10);
 
- checkAchievements(totalCorrect,accuracy,totalScore);
+ checkAchievements(totalCorrect,accuracy);
  saveData();
 
- $("resultTitle").textContent=mode==="multi"?"FINAL BATTLE":"YOUR RESULTS";
- $("finalScore").textContent=mode==="multi"?scores[0]+" - "+scores[1]:scores[0]+" PTS";
+ $("resultTitle").textContent=mode==="multi"?"ЭЦСИЙН ҮР ДҮН":"ТАНЫ ҮР ДҮН";
+ $("finalScore").textContent=mode==="multi"
+  ?scores[0]+" - "+scores[1]
+  :scores[0]+" ОНОО";
+
  $("correctCount").textContent=totalCorrect;
  $("wrongCount").textContent=10-totalCorrect;
  $("finalAccuracy").textContent=accuracy+"%";
  $("bestStreak").textContent=bestStreak;
- $("winnerBox").classList.toggle("hidden",mode!=="multi");
 
  if(mode==="multi"){
-  let winner=scores[0]===scores[1]?"IT'S A TIE!":scores[0]>scores[1]?players[0]+" WINS!":players[1]+" WINS!";
+  let winner=scores[0]===scores[1]?"ТЭНЦЛЭЭ!":
+   scores[0]>scores[1]?players[0]+" ЯЛЛАА!":players[1]+" ЯЛЛАА!";
+
+  $("winnerBox").classList.remove("hidden");
   $("winnerBox").textContent="🏆 "+winner;
-  $("resultMessage").textContent="Great match! Final scores are displayed above.";
+  $("resultMessage").textContent="Хоёр тоглогчид баяр хүргэе!";
  }else{
-  $("resultMessage").textContent=accuracy>=90?"Outstanding! You're a Brain Rush legend!":accuracy>=70?"Amazing work! Keep it up!":accuracy>=50?"Good effort! Keep learning!":"Every attempt makes you smarter. Try again!";
+  $("winnerBox").classList.add("hidden");
+  $("resultMessage").textContent=accuracy>=90
+   ?"Гайхалтай! Чи жинхэнэ мэдлэгийн мастер байна!"
+   :accuracy>=70
+   ?"Маш сайн! Чи амжилттай тоглолоо!"
+   :accuracy>=50
+   ?"Сайн оролдлого! Дахин сорилоо үзээрэй."
+   :"Алдаанаасаа суралцаарай. Дараагийн удаа илүү сайн байна!";
  }
+
  showPage("results");
 }
 
-// =====================================
-// ACHIEVEMENTS
-// =====================================
+// ========================================
+// АМЖИЛТЫН СИСТЕМ
+// ========================================
 
 const achievementDefs=[
- {id:"first",name:"First Step",icon:"🎯",description:"Complete your first game.",test:()=>data.games>=1},
- {id:"perfect",name:"Perfect Mind",icon:"🧠",description:"Get 10 correct answers in one game.",test:(c)=>c===10},
- {id:"streak",name:"On Fire",icon:"🔥",description:"Get 5 correct answers in a row.",test:()=>bestStreak>=5},
- {id:"games",name:"Dedicated",icon:"🏅",description:"Complete 10 games.",test:()=>data.games>=10},
- {id:"points",name:"High Scorer",icon:"⭐",description:"Earn 500 total points.",test:()=>data.points>=500},
- {id:"accuracy",name:"Sharp Mind",icon:"💎",description:"Reach 90% accuracy in one game.",test:(c,a)=>a>=90}
+ {id:"first",name:"Анхны алхам",icon:"🎯",description:"Эхний тоглолтоо дуусгах.",test:()=>data.games>=1},
+ {id:"perfect",name:"Төгс мэдлэг",icon:"🧠",description:"10 асуултад бүгдэд нь зөв хариулах.",test:(c)=>c===10},
+ {id:"streak",name:"Гал мэт",icon:"🔥",description:"5 удаа дараалан зөв хариулах.",test:()=>bestStreak>=5},
+ {id:"games",name:"Тууштай тоглогч",icon:"🏅",description:"10 тоглолт дуусгах.",test:()=>data.games>=10},
+ {id:"points",name:"Онооны мастер",icon:"⭐",description:"Нийт 500 оноо авах.",test:()=>data.points>=500},
+ {id:"accuracy",name:"Хурц ухаан",icon:"💎",description:"90 хувийн амжилтад хүрэх.",test:(c,a)=>a>=90}
 ];
 
 function checkAchievements(correct,accuracy){
  if(!Array.isArray(data.achievements))data.achievements=[];
+
  achievementDefs.forEach(a=>{
   if(a.test(correct,accuracy)&&!data.achievements.includes(a.id)){
    data.achievements.push(a.id);
@@ -698,28 +775,9 @@ function checkAchievements(correct,accuracy){
  });
 }
 
-// =====================================
-// REVIEW
-// =====================================
-
-function reviewGame(){
- clearInterval(timer);
- $("reviewList").innerHTML="";
- answersLog.forEach((a,i)=>{
-  const div=document.createElement("div");
-  div.className="list-item";
-  div.style.display="block";
-  div.innerHTML=`
-   <strong>${i+1}. ${escapeHTML(a.question)}</strong>
-   <p class="${a.isCorrect?"good":"bad"}">${a.isCorrect?"✓ Correct":"✗ Incorrect"}</p>
-   <p class="small">Your answer: ${escapeHTML(a.chosen)}</p>
-   <p class="small">Correct answer: ${escapeHTML(a.correct)}</p>
-   <p class="muted">${escapeHTML(a.explanation)}</p>
-  `;
-  $("reviewList").appendChild(div);
- });
- showPage("review");
-}
+// ========================================
+// ХАРИУЛТЫН ТАЙЛБАР
+// ========================================
 
 function escapeHTML(text){
  return String(text).replace(/[&<>"']/g,char=>({
@@ -727,67 +785,114 @@ function escapeHTML(text){
  }[char]));
 }
 
-// =====================================
-// LEADERBOARD
-// =====================================
+function reviewGame(){
+ $("reviewList").innerHTML="";
+
+ answersLog.forEach((a,i)=>{
+  const div=document.createElement("div");
+  div.className="list-item";
+  div.style.display="block";
+
+  const title=document.createElement("strong");
+  title.textContent=(i+1)+". "+a.question;
+
+  const status=document.createElement("p");
+  status.className=a.isCorrect?"good":"bad";
+  status.textContent=a.isCorrect?"✓ Зөв хариулсан":"✗ Буруу хариулсан";
+
+  const chosen=document.createElement("p");
+  chosen.className="small";
+  chosen.textContent="Таны хариулт: "+a.chosen;
+
+  const correct=document.createElement("p");
+  correct.className="small";
+  correct.textContent="Зөв хариулт: "+a.correct;
+
+  const explanation=document.createElement("p");
+  explanation.className="muted";
+  explanation.textContent=a.explanation;
+
+  div.append(title,status,chosen,correct,explanation);
+  $("reviewList").appendChild(div);
+ });
+
+ showPage("review");
+}
+
+// ========================================
+// ОНООНЫ ЖАГСААЛТ
+// ========================================
 
 function renderLeaderboard(){
  $("rankingList").innerHTML="";
+
  if(!data.ranking.length){
-  $("rankingList").innerHTML='<p class="muted">No games recorded yet. Play your first game!</p>';
+  $("rankingList").textContent="Одоогоор тоглолтын бүртгэл алга. Эхний тоглолтоо эхлүүлээрэй!";
   return;
  }
+
  data.ranking.forEach((r,i)=>{
   const div=document.createElement("div");
   div.className="list-item";
+
   const left=document.createElement("span");
   const right=document.createElement("strong");
-  left.textContent=(["🥇","🥈","🥉"][i]||"#"+(i+1))+" "+r.name+" · "+r.mode;
-  right.textContent=r.score+" pts";
+
+  left.textContent=(["🥇","🥈","🥉"][i]||"#"+(i+1))+
+   " "+r.name+" · "+r.mode;
+
+  right.textContent=r.score+" оноо";
   div.append(left,right);
   $("rankingList").appendChild(div);
  });
 }
 
 function clearRanking(){
- if(!confirm("Clear all leaderboard records?"))return;
+ if(!confirm("Онооны жагсаалтыг цэвэрлэх үү?"))return;
  data.ranking=[];
  saveData();
  renderLeaderboard();
 }
 
-// =====================================
-// PROFILE
-// =====================================
+// ========================================
+// ТОГЛОГЧИЙН АМЖИЛТ
+// ========================================
 
 function renderProfile(){
  $("profileGames").textContent=data.games;
  $("profileBest").textContent=data.best;
  $("totalPoints").textContent=data.points;
+
  $("averageAccuracy").textContent=data.answered
   ?Math.round(data.correct/data.answered*100)+"%":"0%";
 
  $("achievementList").innerHTML="";
+
  achievementDefs.forEach(a=>{
   const unlocked=data.achievements.includes(a.id);
   const div=document.createElement("div");
+
   div.className="achievement "+(unlocked?"":"locked");
+
   const icon=document.createElement("div");
   icon.style.fontSize="25px";
   icon.textContent=unlocked?a.icon:"🔒";
+
   const title=document.createElement("strong");
   title.textContent=a.name;
+
   const description=document.createElement("span");
   description.className="small";
   description.textContent=a.description;
+
   div.append(icon,title,description);
   $("achievementList").appendChild(div);
  });
 }
 
-// =====================================
-// HOME
-// =====================================
+// ========================================
+// НҮҮР ХУУДАС
+// ========================================
 
 function updateHome(){
  $("homeBest").textContent=data.best;
@@ -800,6 +905,7 @@ function playAgain(){
 
 toggleSecondPlayer();
 updateHome();
+
 </script>
 </body>
 </html>
